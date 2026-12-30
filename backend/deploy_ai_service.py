@@ -10,9 +10,9 @@ What it does (idempotently):
   6. Runs live smoke tests for health, preview, and diagnose.
 
 Usage:
-    python agri-doctor-web/backend/deploy_ai_service.py --dry-run
-    python agri-doctor-web/backend/deploy_ai_service.py
-    python agri-doctor-web/backend/deploy_ai_service.py --redeploy
+    python backend/deploy_ai_service.py --dry-run
+    python backend/deploy_ai_service.py
+    python backend/deploy_ai_service.py --redeploy
 
 No ibmcloud, docker, or podman CLI is required. No secret is ever printed or
 written to deployment.json.
@@ -33,7 +33,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]  # agri-doctor-web/
+ROOT = Path(__file__).resolve().parents[1]
 SERVICE_FILE = ROOT / "backend" / "ai_service.py"
 DEPLOYMENT_FILE = ROOT / "deployment.json"
 SAMPLE_IMAGE = ROOT / "frontend" / "assets" / "samples" / "early_blight.jpg"

@@ -20,7 +20,7 @@ Browser (vanilla SPA)                Local proxy (Python stdlib)          IBM wa
 ## Folder map
 
 ```text
-agri-doctor-web/
+.
 ├── frontend/               # vanilla SPA (served locally, no cloud hosting)
 │   ├── index.html          # hash routes, strict CSP meta, inline SVG icons
 │   ├── styles.css          # light/dark emerald botanical theme
@@ -50,8 +50,8 @@ Requirements: Python 3.12 with `requests`, `python-dotenv`, `Pillow`,
 `ibm-cloud-sdk-core`, and `ibm-watsonx-ai`. No `ibmcloud`, `docker`, or
 `podman` CLI is needed.
 
-1. **Configure credentials** in the repository-root `.env` (or
-   `agri-doctor-web/.env`). See `.env.example`. Supported names and aliases:
+1. **Configure credentials** in the repository-root `.env`. See
+   `.env.example`. Supported names and aliases:
 
    | Purpose | Primary | Aliases |
    |---|---|---|
@@ -67,7 +67,7 @@ Requirements: Python 3.12 with `requests`, `python-dotenv`, `Pillow`,
 2. **Preflight (read-only)**
 
    ```bash
-   python agri-doctor-web/scripts/check_preflight.py
+   python scripts/check_preflight.py
    ```
 
    Checks env parsing, IAM exchange, space access, model `image_chat` support,
@@ -76,9 +76,9 @@ Requirements: Python 3.12 with `requests`, `python-dotenv`, `Pillow`,
 3. **Deploy**
 
    ```bash
-   python agri-doctor-web/backend/deploy_ai_service.py --dry-run   # plan only
-   python agri-doctor-web/backend/deploy_ai_service.py             # create/reuse
-   python agri-doctor-web/backend/deploy_ai_service.py --redeploy  # update + recreate
+   python backend/deploy_ai_service.py --dry-run   # plan only
+   python backend/deploy_ai_service.py             # create/reuse
+   python backend/deploy_ai_service.py --redeploy  # update + recreate
    ```
 
    The script stores the AI Service asset, creates an online deployment,
@@ -89,7 +89,7 @@ Requirements: Python 3.12 with `requests`, `python-dotenv`, `Pillow`,
 4. **Run the web app**
 
    ```bash
-   python agri-doctor-web/scripts/serve_local.py
+   python scripts/serve_local.py
    # open http://127.0.0.1:8000
    ```
 
@@ -99,8 +99,8 @@ Requirements: Python 3.12 with `requests`, `python-dotenv`, `Pillow`,
 5. **Test**
 
    ```bash
-   python agri-doctor-web/tests/test_backend.py
-   python -m py_compile agri-doctor-web/backend/ai_service.py
+   python tests/test_backend.py
+   python -m py_compile backend/ai_service.py
    ```
 
 ## The two agents
@@ -164,7 +164,7 @@ tab shows the stage and error code.
 The frontend also works under a plain static server:
 
 ```bash
-python -m http.server 8000 --directory agri-doctor-web/frontend
+python -m http.server 8000 --directory frontend
 ```
 
 In that case `/api/health` and `/api/score` are unavailable, so the app shows
@@ -194,9 +194,8 @@ avoid both the missing CORS headers and putting the API key in the browser.
   cross-site requests and DNS rebinding while the proxy holds your API key.
 - **Image handling:** the server checks the declared MIME against magic bytes,
   enforces a 5 MB decoded limit and dimension bounds, and never logs image data.
-- **`.env` hygiene:** `agri-doctor-web/.gitignore` ignores `.env`. The
-  repository root has no `.gitignore` yet, so before committing at the root,
-  make sure root `.env` is ignored (it currently shows as untracked).
+- **`.env` hygiene:** the root `.gitignore` ignores `.env`, deployment
+  metadata, Python caches, and local workspace state.
 
 ## Design notes
 

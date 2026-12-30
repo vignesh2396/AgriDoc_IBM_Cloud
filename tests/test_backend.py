@@ -1,6 +1,6 @@
 """Unit tests for the Agri Doctor AI Service backend.
 
-Run with:  python agri-doctor-web/tests/test_backend.py
+Run with:  python tests/test_backend.py
 No network access and no credentials are required.
 """
 

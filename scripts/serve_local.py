@@ -10,8 +10,8 @@ Standard library only (urllib/http.server); an optional certifi CA bundle is
 used when present to avoid Windows TLS trust issues.
 
 Usage:
-    python agri-doctor-web/scripts/serve_local.py
-    python agri-doctor-web/scripts/serve_local.py --port 8080
+    python scripts/serve_local.py
+    python scripts/serve_local.py --port 8080
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]  # agri-doctor-web/
+ROOT = Path(__file__).resolve().parents[1]
 FRONTEND = ROOT / "frontend"
 DEPLOYMENT_FILE = ROOT / "deployment.json"
 IAM_URL = "https://iam.cloud.ibm.com/identity/token"

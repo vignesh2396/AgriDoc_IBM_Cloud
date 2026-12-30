@@ -1,16 +1,22 @@
-# Local workspace state
-/WORKSPACE_CACHE.md
-/collab_mesh.db
+# Credentials - never commit
+.env
+.env.*
+!.env.example
 
-# Python artifacts
+# Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
 venv/
 
-# Credentials and environment-specific metadata
-.env
-.env.*
-!.env.example
+# Generated deployment metadata (non-secret, but environment-specific)
 deployment.json
+
+# Local temp/log files
+/WORKSPACE_CACHE.md
+/collab_mesh.db
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

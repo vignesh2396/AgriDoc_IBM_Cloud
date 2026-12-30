@@ -35,7 +35,7 @@ function friendlyForCode(code, fallback) {
     invalid_endpoint: 'The Direct endpoint must be an HTTPS watsonx.ai URL without embedded credentials.',
     invalid_deployment: 'Enter a valid deployment ID.',
     timeout: 'The request timed out. Check the local service and retry.',
-    proxy_unreachable: 'The local proxy is not reachable. Start it with: python agri-doctor-web/scripts/serve_local.py',
+    proxy_unreachable: 'The local proxy is not reachable. Start it with: python scripts/serve_local.py',
   };
   return messages[code] || fallback || 'The request failed.';
 }

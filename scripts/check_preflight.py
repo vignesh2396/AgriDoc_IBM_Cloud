@@ -5,7 +5,7 @@ Verifies credentials, space access, model capability, runtime specs, live quota,
 and browser CORS behavior before any IBM Cloud resource is created.
 
 Usage:
-    python agri-doctor-web/scripts/check_preflight.py [--json-only]
+    python scripts/check_preflight.py [--json-only]
 
 The report is always redacted: key names, regions, model ids and counts are
 shown; API keys, bearer tokens, CRNs, account ids, project ids and space ids
@@ -56,7 +56,7 @@ def _parse_env_file(path: Path) -> dict:
 
 
 def find_env_files() -> list[Path]:
-    here = Path(__file__).resolve().parents[1]  # agri-doctor-web/
+    here = Path(__file__).resolve().parents[1]
     candidates = [Path.cwd() / ".env", here / ".env", here.parent / ".env"]
     seen, result = set(), []
     for candidate in candidates:
