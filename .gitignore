@@ -1,0 +1,16 @@
+# Local workspace state
+/WORKSPACE_CACHE.md
+/collab_mesh.db
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Credentials and environment-specific metadata
+.env
+.env.*
+!.env.example
+deployment.json

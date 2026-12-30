@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Strict CSP: no external CDNs, no inline scripts. Direct HTTPS calls are
+       optional and only used in the explicit "Direct Endpoint" mode. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https:; font-src 'self'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Agri Doctor: two-agent AI crop disease diagnosis with a farmer-friendly advisory.">
+  <meta name="color-scheme" content="light dark">
+  <title>Agri Doctor - AI crop disease diagnosis</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23146b3a'/%3E%3Cpath d='M16 6c6 4 8 9 8 13a8 8 0 0 1-16 0c0-4 2-9 8-13z' fill='%23eaf5ec'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-leaf" viewBox="0 0 24 24">
+      <path d="M20 4C11 4 5 8 5 15a5 5 0 0 0 5 5c7 0 10-7 10-16Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M4 21c2-6 6-10 12-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24">
+      <path d="M12 16V4m0 0L7 9m5-5 5 5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24">
+      <path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24">
+      <path d="M4 20h16M7 20v-6m5 6V8m5 12v-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M12 4v12m0 0 5-5m-5 5-5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 5 5L20 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <path d="M12 4 3 20h18L12 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M12 10v4m0 3v.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="M12 3v4m0 10v4M3 12h4m10 0h4M6 6l2.5 2.5m7 7L18 18M18 6l-2.5 2.5m-7 7L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#icon-leaf"/></svg></span>
+      <span class="brand-text"><strong>Agri Doctor</strong><small>Two-agent crop care</small></span>
+    </div>
+
+    <nav class="tablist" role="tablist" aria-label="Primary navigation" id="primary-tabs">
+      <a class="tab" role="tab" href="#diagnose" id="tab-diagnose" aria-controls="panel-diagnose" aria-selected="true" tabindex="0">
+        <svg class="icon" aria-hidden="true"><use href="#icon-leaf"/></svg><span>Diagnose</span>
+      </a>
+      <a class="tab" role="tab" href="#dashboard" id="tab-dashboard" aria-controls="panel-dashboard" aria-selected="false" tabindex="-1">
+        <svg class="icon" aria-hidden="true"><use href="#icon-chart"/></svg><span>Dashboard</span>
+      </a>
+      <a class="tab" role="tab" href="#config" id="tab-config" aria-controls="panel-config" aria-selected="false" tabindex="-1">
+        <svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg><span>Config</span>
+      </a>
+    </nav>
+
+    <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="icon" aria-hidden="true" id="theme-icon"><use href="#icon-moon"/></svg>
+    </button>
+  </header>
+
+  <main id="main" class="container">
+    <!-- ================= DIAGNOSE ================= -->
+    <section class="view is-active" id="panel-diagnose" role="tabpanel" aria-labelledby="tab-diagnose" tabindex="0">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Pathologist + Agronomist</p>
+          <h1>Check a crop leaf</h1>
+          <p class="lede">Upload or capture a leaf photo. The pathologist agent reads the image, guardrails validate the result, and the agronomist turns it into practical advice.</p>
+        </div>
+        <div class="connection-pill" id="connection-pill" data-state="unknown" role="status">
+          <span class="dot" aria-hidden="true"></span><span id="connection-text">Checking local proxy...</span>
+        </div>
+      </div>
+
+      <div class="diagnose-grid">
+        <section class="card upload-card" aria-labelledby="upload-title">
+          <div class="card-head">
+            <h2 id="upload-title"><span class="step-num" aria-hidden="true">1</span> Leaf image</h2>
+            <span class="pill" id="image-state-pill">No image</span>
+          </div>
+
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a leaf image by browsing or dropping a file">
+            <svg class="icon icon-lg" aria-hidden="true"><use href="#icon-upload"/></svg>
+            <p class="drop-title">Drag &amp; drop a leaf photo</p>
+            <p class="hint">or <span class="link-like">browse files</span> &middot; JPEG, PNG, WebP &middot; max 5 MB</p>
+            <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+
+          <div class="upload-actions">
+            <button type="button" class="btn btn-secondary" id="webcam-toggle">
+              <svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg> Use camera
+            </button>
+            <button type="button" class="btn btn-ghost" id="clear-image" disabled>Clear image</button>
+          </div>
+
+          <div id="webcam-wrap" class="webcam-wrap" hidden>
+            <video id="webcam" playsinline muted aria-label="Live camera preview"></video>
+            <div class="webcam-actions">
+              <button type="button" class="btn btn-primary" id="capture-btn">Capture frame</button>
+              <button type="button" class="btn btn-ghost" id="stop-camera">Stop camera</button>
+            </div>
+          </div>
+
+          <figure id="image-preview-wrap" class="image-preview" hidden>
+            <img id="image-preview" alt="Preview of the selected leaf image">
+            <figcaption>
+              <dl class="meta-grid" id="image-meta"></dl>
+              <p class="hint" id="compression-note"></p>
+            </figcaption>
+          </figure>
+
+          <fieldset class="samples">
+            <legend>Or try a bundled sample</legend>
+            <div id="sample-list" class="sample-list"></div>
+          </fieldset>
+        </section>
+
+        <section class="card details-card" aria-labelledby="details-title">
+          <div class="card-head">
+            <h2 id="details-title"><span class="step-num" aria-hidden="true">2</span> Context &amp; mode</h2>
+          </div>
+
+          <label class="field" for="crop-hint">Crop (optional)
+            <input id="crop-hint" list="crop-options" placeholder="e.g. tomato, rice, maize" autocomplete="off" maxlength="60">
+            <datalist id="crop-options"></datalist>
+          </label>
+
+          <label class="field" for="notes">Notes for the pathologist (optional)
+            <textarea id="notes" rows="3" maxlength="500" placeholder="Weather, spread, recent treatments..."></textarea>
+          </label>
+          <p class="hint counter" id="notes-count">0 / 500</p>
+
+          <label class="field" for="mode-select">Analysis mode
+            <select id="mode-select">
+              <option value="diagnose">Live Diagnose &middot; model</option>
+              <option value="preview" selected>Server Preview &middot; 0 tokens</option>
+              <option value="offline">Offline Preview &middot; local</option>
+            </select>
+          </label>
+          <p class="hint" id="mode-hint">Server Preview validates the image and guardrails, then returns clearly labeled simulated output. It uses no model tokens.</p>
+
+          <button type="button" class="btn btn-primary btn-block" id="analyze-btn" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg> Analyze leaf
+          </button>
+          <p class="status-line" id="analyze-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section class="card progress-card" id="progress-card" aria-labelledby="progress-title" hidden>
+        <div class="card-head">
+          <h2 id="progress-title"><span class="step-num" aria-hidden="true">3</span> Agent pipeline</h2>
+          <span class="pill" id="progress-mode">Preview</span>
+        </div>
+        <ol class="stepper" id="stepper">
+          <li data-stage="pathologist" data-state="pending">
+            <span class="stepper-dot" aria-hidden="true">1</span>
+            <span><strong>Pathologist</strong><small>Vision analysis of the leaf</small></span>
+          </li>
+          <li data-stage="guardrails" data-state="pending">
+            <span class="stepper-dot" aria-hidden="true">2</span>
+            <span><strong>Guardrails</strong><small>Schema, safety and subject checks</small></span>
+          </li>
+          <li data-stage="agronomist" data-state="pending">
+            <span class="stepper-dot" aria-hidden="true">3</span>
+            <span><strong>Agronomist</strong><small>Farmer-friendly advisory</small></span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="card result-card" id="result-card" aria-labelledby="result-title" hidden>
+        <div class="result-head">
+          <div>
+            <p class="eyebrow" id="result-mode">Result</p>
+            <h2 id="result-title" tabindex="-1">Diagnosis</h2>
+          </div>
+          <div class="badge-row" id="result-badges"></div>
+        </div>
+
+        <div class="alert alert-warn" id="quota-alert" role="alert" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-alert"/></svg>
+          <div>
+            <strong>Token quota reached.</strong>
+            <p>Live diagnosis is unavailable on this plan right now. You can still run a Server Preview (0 tokens) on the same image.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="quota-preview-btn">Run Preview instead</button>
+        </div>
+
+        <div class="alert" id="result-alert" role="alert" hidden></div>
+        <div class="result-summary" id="result-summary"></div>
+
+        <div class="segmented" role="tablist" aria-label="Result details" id="result-tabs">
+          <button type="button" role="tab" class="segmented-tab is-active" id="rtab-advisory" aria-controls="result-advisory" aria-selected="true" data-result-tab="advisory">Farmer Advisory</button>
+          <button type="button" role="tab" class="segmented-tab" id="rtab-report" aria-controls="result-report" aria-selected="false" tabindex="-1" data-result-tab="report">Pathologist Report</button>
+          <button type="button" role="tab" class="segmented-tab" id="rtab-trace" aria-controls="result-trace" aria-selected="false" tabindex="-1" data-result-tab="trace">Guardrails &amp; Trace</button>
+        </div>
+
+        <div class="result-panels">
+          <div id="result-advisory" role="tabpanel" aria-labelledby="rtab-advisory" class="result-panel is-active"></div>
+          <div id="result-report" role="tabpanel" aria-labelledby="rtab-report" class="result-panel" hidden></div>
+          <div id="result-trace" role="tabpanel" aria-labelledby="rtab-trace" class="result-panel" hidden></div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" id="download-txt">
+            <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg> Download .txt
+          </button>
+          <button type="button" class="btn btn-secondary" id="download-json">
+            <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg> Download .json
+          </button>
+          <span class="hint" id="save-note"></span>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= DASHBOARD ================= -->
+    <section class="view" id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" tabindex="0" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Local-only analytics</p>
+          <h1>Field dashboard</h1>
+          <p class="lede">Everything here comes from this browser's <code>localStorage</code>. No scan leaves your machine unless you call the AI service.</p>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="btn btn-secondary" id="export-history">
+            <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg> Export JSON
+          </button>
+          <label class="btn btn-secondary" for="import-history">Import JSON</label>
+          <input id="import-history" type="file" accept="application/json,.json" hidden>
+          <button type="button" class="btn btn-danger" id="clear-history">Clear all</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpi-grid">
+        <article class="kpi"><p class="kpi-label">Total scans</p><p class="kpi-value" id="kpi-total">0</p><p class="kpi-foot" id="kpi-total-foot">No scans yet</p></article>
+        <article class="kpi"><p class="kpi-label">Live vs preview</p><p class="kpi-value" id="kpi-live">0 / 0</p><p class="kpi-foot">live / preview</p></article>
+        <article class="kpi"><p class="kpi-label">Average latency</p><p class="kpi-value" id="kpi-latency">-</p><p class="kpi-foot">model + guardrails</p></article>
+        <article class="kpi"><p class="kpi-label">Guardrail pass rate</p><p class="kpi-value" id="kpi-guardrail">-</p><p class="kpi-foot" id="kpi-guardrail-foot">No completed scans</p></article>
+      </div>
+
+      <div class="charts-grid">
+        <section class="card chart-card" aria-labelledby="chart-disease-title">
+          <h2 id="chart-disease-title">Disease breakdown</h2>
+          <canvas id="chart-disease" height="220" role="img" aria-label="Bar chart of diagnosed diseases"></canvas>
+          <div class="legend" id="legend-disease"></div>
+        </section>
+        <section class="card chart-card" aria-labelledby="chart-severity-title">
+          <h2 id="chart-severity-title">Severity mix</h2>
+          <canvas id="chart-severity" height="220" role="img" aria-label="Donut chart of severity levels"></canvas>
+          <div class="legend" id="legend-severity"></div>
+        </section>
+        <section class="card chart-card" aria-labelledby="chart-latency-title">
+          <h2 id="chart-latency-title">Average stage latency</h2>
+          <canvas id="chart-latency" height="220" role="img" aria-label="Bar chart of average latency per pipeline stage"></canvas>
+          <div class="legend" id="legend-latency"></div>
+        </section>
+      </div>
+
+      <section class="card history-card" aria-labelledby="history-title">
+        <div class="card-head">
+          <h2 id="history-title">Scan history</h2>
+          <span class="pill" id="history-count">0 scans</span>
+        </div>
+        <div class="filters">
+          <label class="field field-inline" for="history-search">
+            <span class="sr-only">Search history</span>
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+            <input id="history-search" type="search" placeholder="Search disease, crop, file...">
+          </label>
+          <label class="field field-inline" for="history-mode">
+            <span class="sr-only">Filter by mode</span>
+            <select id="history-mode">
+              <option value="all">All modes</option>
+              <option value="live">Live</option>
+              <option value="preview">Preview</option>
+              <option value="offline_preview">Offline</option>
+            </select>
+          </label>
+          <label class="field field-inline" for="history-severity">
+            <span class="sr-only">Filter by severity</span>
+            <select id="history-severity">
+              <option value="all">All severities</option>
+              <option value="none">None</option>
+              <option value="low">Low</option>
+              <option value="moderate">Moderate</option>
+              <option value="high">High</option>
+              <option value="critical">Critical</option>
+            </select>
+          </label>
+        </div>
+        <div id="history-list" class="history-list"></div>
+        <div class="empty-state" id="history-empty" hidden>
+          <svg class="icon icon-lg" aria-hidden="true"><use href="#icon-leaf"/></svg>
+          <p>No scans yet. Diagnose a leaf and it will appear here automatically.</p>
+          <a class="btn btn-primary" href="#diagnose">Check a leaf</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= CONFIG ================= -->
+    <section class="view" id="panel-config" role="tabpanel" aria-labelledby="tab-config" tabindex="0" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Connection &amp; credentials</p>
+          <h1>Configuration</h1>
+          <p class="lede">The local proxy keeps your API key on the server. Direct mode is available for advanced use, but the watsonx endpoints do not return CORS headers.</p>
+        </div>
+      </div>
+
+      <div class="config-grid">
+        <section class="card" aria-labelledby="conn-title">
+          <h2 id="conn-title">Connection mode</h2>
+          <fieldset class="radio-cards" id="auth-mode">
+            <legend class="sr-only">Choose connection mode</legend>
+            <label class="radio-card">
+              <input type="radio" name="auth-mode" value="proxy" checked>
+              <span><strong>Local Proxy</strong><small>Recommended. Same-origin <code>/api/score</code> keeps the API key server-side.</small></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="auth-mode" value="direct">
+              <span><strong>Direct Endpoint</strong><small>Bearer token from this browser. Requires CORS support on the endpoint.</small></span>
+            </label>
+          </fieldset>
+          <dl class="meta-grid" id="config-summary"></dl>
+        </section>
+
+        <section class="card" id="direct-config" aria-labelledby="direct-title">
+          <h2 id="direct-title">Direct endpoint (session only)</h2>
+          <label class="field" for="direct-base">watsonx.ai base URL
+            <input id="direct-base" type="url" placeholder="https://us-south.ml.cloud.ibm.com" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field" for="direct-deployment">Deployment ID
+            <input id="direct-deployment" type="text" placeholder="deployment id" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field" for="direct-token">IAM bearer token
+            <input id="direct-token" type="password" placeholder="paste a short-lived bearer token" autocomplete="off" spellcheck="false">
+          </label>
+          <p class="hint" id="token-state">No bearer token in this session.</p>
+          <div class="button-row">
+            <button type="button" class="btn btn-primary" id="save-direct">Save for this session</button>
+            <button type="button" class="btn btn-danger" id="clear-session">Clear session credential</button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="diag-title">
+          <h2 id="diag-title">Diagnostics</h2>
+          <div class="button-row">
+            <button type="button" class="btn btn-secondary" id="ping-health">Ping Health</button>
+            <button type="button" class="btn btn-secondary" id="test-preview">Test Server Preview</button>
+            <button type="button" class="btn btn-secondary" id="check-cors">Check Direct CORS</button>
+          </div>
+          <pre class="output" id="config-output" aria-live="polite" tabindex="0">Run a diagnostic to see the result.</pre>
+        </section>
+
+        <section class="card notes-card" aria-labelledby="security-title">
+          <h2 id="security-title"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg> Security notes</h2>
+          <ul class="plain-list">
+            <li>The API key stays in the local proxy process, never in the browser.</li>
+            <li>Bearer tokens live in <code>sessionStorage</code> (or memory) for this tab only, never in <code>localStorage</code>, cookies, or URLs.</li>
+            <li>Scan history and metrics are stored locally and can be exported or deleted at any time.</li>
+            <li>Images are sent only to the configured watsonx.ai deployment when you run a server mode.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Agri Doctor</strong> is an AI-assisted screening tool, not a substitute for an agronomist or your local extension service. Always verify a diagnosis before applying chemicals and follow the product label.</p>
+    <p class="hint">Runs locally &middot; no CDNs &middot; history stays in this browser</p>
+  </footer>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+  <div id="modal-root"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
